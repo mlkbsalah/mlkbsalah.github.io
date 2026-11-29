@@ -50,7 +50,7 @@ PEFT methods can be divided in three categories:
 - Inserted transformation (Sequential adapters, IA^3)
 - Learnable context (Prompt tuning, Prefix tuning)
 
-![Visual summary of PEFT methods categories](/assets/img/adapters_figure.drawio.png)
+<img src="/assets/img/adapters_figure.drawio.png" alt="Visual summary of PEFT methods categories" style="display: block; width: 95%; height: auto; margin: 0 auto;">
 
 For performance and practicality reasons, parallel correction methods are the gold standards when it comes to PEFT. Reference for the other methods can be found in the [PEFT documentation](https://huggingface.co/docs/peft/index).
 
@@ -137,11 +137,32 @@ In the following snippets we show the same exchange formated using the OpenAI te
 
 The final step of the preparation is conceptually choosing what the model sees and what it should predict. This depends on the task we're trying to acheave.
 
-| Task                                 | Input context                                         | Target output                  |
-| ------------------------------------ | ----------------------------------------------------- | ------------------------------ |
-| Answering a question                 | User's question                                       | Assistant's answer             |
-| Completing a partial answer          | User's question + beginning of the assistant's answer | Rest of the assistant's answer |
-| Continuing a multi-turn conversation | Previous exchanges + a new user message               | Next assistant response        |
+<table style="border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th scope="col" style="border: 1px solid; padding: 0.5em;">Task</th>
+      <th scope="col" style="border: 1px solid; padding: 0.5em;">Input context</th>
+      <th scope="col" style="border: 1px solid; padding: 0.5em;">Target output</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid; padding: 0.5em;">Answering a question</td>
+      <td style="border: 1px solid; padding: 0.5em;">User's question</td>
+      <td style="border: 1px solid; padding: 0.5em;">Assistant's answer</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid; padding: 0.5em;">Completing a partial answer</td>
+      <td style="border: 1px solid; padding: 0.5em;">User's question + beginning of the assistant's answer</td>
+      <td style="border: 1px solid; padding: 0.5em;">Rest of the assistant's answer</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid; padding: 0.5em;">Continuing a multi-turn conversation</td>
+      <td style="border: 1px solid; padding: 0.5em;">Previous exchanges + a new user message</td>
+      <td style="border: 1px solid; padding: 0.5em;">Next assistant response</td>
+    </tr>
+  </tbody>
+</table>
 
 We refer to this as conceptional division because in typical SFT loss masking determines which tokens the model is trained to predict.
 
