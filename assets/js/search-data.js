@@ -30,15 +30,15 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/teaching/";
           },
-        },{id: "post-unsloth-fine-tuning-llms-easily",
+        },{id: "post-a-gentle-introduction-to-supervised-fine-tuning",
         
-          title: "Unsloth: Fine-tuning LLMs easily",
+          title: "A gentle introduction to supervised fine-tuning",
         
-        description: "This post introduces Unsloth, a framework that simplifies the fine-tuning of large language models (LLMs) for specific tasks. It highlights the challenges of fine-tuning LLMs and how Unsloth addresses these issues, making it accessible to a broader audience.",
+        description: "Introduction to supervised fine-tuning (SFT), general concepts and most used methods",
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/blog/2026/unsloth/";
+            window.location.href = "/blog/2026/gentle_introduction_finetuning/";
           
         },
       },{id: "books-the-godfather",
