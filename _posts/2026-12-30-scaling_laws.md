@@ -16,22 +16,30 @@ This made it possible to train increasingly large language models on increasingl
 
 The first three generations of GPT illustrate this trend.
 
-| Model | Year | Parameters | Training data        |
+| Model | Year | Parameters | Tokens               |
 | :---- | :--- | ---------: | :------------------- |
 | GPT-1 | 2018 |       117M | BooksCorpus          |
 | GPT-2 | 2019 |       1.5B | WebText              |
 | GPT-3 | 2020 |       175B | 300B training tokens |
 
-This pattern raised an important question. If scaling improves language models, how should we allocate a fixed training budget between model size and dataset size to achieve the best performance?
+This pattern raised an important question. If scaling improves language models, how should we allocate a fixed training budget between model size and number of training tokens to achieve the best performance?
 
-Kaplan _et al._ proposed the first extensive study to this problem. In their paper **Scaling Laws for Neural Language Models**, they study how the cross-entropy loss $L$ scales as a function model size $N$, dataset size $D$, and compute in $C$ ($L(N,D,C)$). First showing that the compute is a deterministic function of $N$ and $D$ given by $FLOPs(N,D)=6DN$. Then the process is to train models of different sizes on datasets of different sizes and evaluate their final loss. To find the compute optimal allocation, they fix a compute budget $C$ and minimize the loss over $N$ and $D$ such that the compute budget is satisfied.
+Kaplan et al. proposed the first extensive study to this problem. In their paper, they study how the cross-entropy loss $L$ scales as a function of model size $N$, the number of training tokens $D$, and compute $C$ (number of FLOPs). Their study is quite extensive and establish multiple empirical results from which two most important results are
 
-$$
-N^*, D^* = \argmin_{N, D \text{ s.t. } FLOPs(N,D)=C} L(N, D, C)
-$$
+- **Scaling Laws**: $L$ is a power law for each of $N$,$D$ and $C$ when not limited by the other two scale factors.
+- **Compute-Optimal Training**: Given a fixed compute budget $C$, compute-optimal training scales model size $N$ faster than training tokens $D$:
+  $$
+  N_{opt} \propto C^{0.73}, \qquad D_{opt} \propto C^{0.27}
+  $$
+  In other terms, most additional compute should go toward larger models and stopping before loss convergence.
 
-In their work they reach the conclusion that
+This claim was later challenged in the paper by Hoffmann et al. Where they showed that when scaling compute, training data and model size should grow equally.
 
-## The allocation problem
+To explore these scaling laws in practice, I will train a family of transformer models ranging from 25M to 1.2B parameters on FineWeb-Edu
 
-Researchers began investigating these trade-offs and found relationships between model size, dataset size, training compute, and model performance. These relationships became known as **scaling laws**.
+# Scaling laws on GPTino
+
+# References
+
+- [Training Compute-Optimal Large Language Models](https://arxiv.org/pdf/220.15556)
+- [Scaling Laws for Neural Language Models](https://arxiv.org/pdf/2001.08361)
