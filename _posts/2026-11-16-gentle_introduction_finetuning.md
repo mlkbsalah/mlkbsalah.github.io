@@ -5,7 +5,7 @@ date: 2026-11-16 00:00:00 +0000
 description: Introduction to supervised fine-tuning (SFT), general concepts and most used methods
 tags:
   - sft
-  - llms
+  - llm
 ---
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1Tszfk4WUlLtUo00Xy14UmLTuo9Jx_ygk)
