@@ -30,7 +30,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/teaching/";
           },
-        },{id: "post-a-gentle-introduction-to-supervised-fine-tuning",
+        },{id: "post-scaling-laws-of-llms",
+        
+          title: "Scaling laws of LLMs",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/scaling_laws/";
+          
+        },
+      },{id: "post-a-gentle-introduction-to-supervised-fine-tuning",
         
           title: "A gentle introduction to supervised fine-tuning",
         
