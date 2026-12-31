@@ -33,13 +33,20 @@ Kaplan et al. proposed the first extensive study to this problem. In their paper
   $$
   In other terms, most additional compute should go toward larger models and stopping before loss convergence.
 
-This claim was later challenged in the paper by Hoffmann et al. Where they showed that when scaling compute, training data and model size should grow equally.
+This claim was later challenged in the paper by Hoffmann et al. Where they showed that when scaling compute, training data and model size should grow equally. We will base all further experiments on the protocol of Hoffmann et al. and will finish with a qualitative comparative analysis on why the two papers based on the works of Porian et al.
 
-To explore these scaling laws in practice, I will train a family of transformer models ranging from 25M to 1.2B parameters on FineWeb-Edu
+# Reproducing the scaling laws
 
-# Scaling laws on GPTino
+Thanks to Andrej Karpathy i am the lucky owner of a GPT-2 (124M) like model that I named GPTino. Wanting to keep up with recent advances in LLMs, I had turned it into a test bed for architectural changes. However some of these changes did not produce the expected improvement due to the scale of the model. I decided therefore to see how GPTino would scale and what each improvement buys in terms of performance.
+
+🚧WIP🚧
+
+## <!--For this study i adopted the protocol of Hoffmann et al. what this means is:
+
+- --->
 
 # References
 
 - [Training Compute-Optimal Large Language Models](https://arxiv.org/pdf/220.15556)
 - [Scaling Laws for Neural Language Models](https://arxiv.org/pdf/2001.08361)
+- [Resolving Discrepancies in Compute-Optimal Scaling of Language Models](https://arxiv.org/pdf/2406.19146)
